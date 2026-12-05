@@ -1,0 +1,20 @@
+symbols:
+  ES:
+    search_text: "ES"
+    symbol_id: "F.US.EP"
+    contracts: ["H26", "M26", "U26", "Z26", "H27"]   # month code + 2-digit year
+  MES:
+    search_text: "MES"
+    symbol_id: "F.US.MES"
+    contracts: ["H26", "M26", "U26", "Z26", "H27"]
+
+timeframes: ["1m", "5m", "15m", "1h", "1d"]
+initial_history_days: 400   # intraday only returns about 60 days; 1h and 1d return the contract's whole life
+live: false
+
+roll:
+  window_days: 21                  # search this many days before expiry for the volume crossover
+  confirm_days: 2                  # new contract must lead for this many days in a row
+  latest_days_before_expiry: 3     # cap: roll here if no crossover was found
+  spread_bars: 24                  # hourly bars used to measure the spread at the roll
+  tick_size: 0.25
