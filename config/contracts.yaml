@@ -1,8 +1,11 @@
+
 ES:
   point_value: 50
   tick_size: 0.25
   tick_value: 12.50
+  fees_round_trip: 3.80    # REPLACE
 MES:
   point_value: 5
   tick_size: 0.25
   tick_value: 1.25
+  fees_round_trip: 1.24    # REPLACE
