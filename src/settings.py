@@ -81,10 +81,37 @@ class SizingParams(BaseModel):
         return value
 
 
+class VolatilityParams(BaseModel):
+    atr_length: int = Field(default=14, gt=1)
+    rv_window: int = Field(default=20, gt=1)
+    # ATR percentile lookback in bars (5m/15m ~20 days, 1h ~60 days, 1d 1 year)
+    pct_lookback: dict[str, int] = Field(
+        default_factory=lambda: {"5m": 5520, "15m": 1840, "1h": 1380, "1d": 252})
+    # bars per year for annualizing realized vol (~23 trading hours x 252 days)
+    periods_per_year: dict[str, int] = Field(
+        default_factory=lambda: {"1m": 347760, "5m": 69552, "15m": 23184, "1h": 5796, "1d": 252})
+    low_below: float = 0.25
+    high_at: float = 0.75
+    extreme_at: float = 0.95
+    regime_timeframes: list[str] = Field(default_factory=lambda: ["1h", "1d"])
+    stop_timeframe: str = "5m"
+    stop_atr_mult: float = Field(default=1.5, gt=0)
+
+    @model_validator(mode="after")
+    def check_whole(self):
+        if not 0 < self.low_below < self.high_at < self.extreme_at < 1:
+            raise ValueError("need 0 < low_below < high_at < extreme_at < 1")
+        for tf in {*self.regime_timeframes, self.stop_timeframe}:
+            if tf not in self.pct_lookback or tf not in self.periods_per_year:
+                raise ValueError(f"timeframe {tf} needs pct_lookback and periods_per_year entries")
+        return self
+
+
 class Settings(BaseModel):
     contracts: dict[str, ContractSpec]
     accounts: list[AccountProfile]
     sizing: SizingParams
+    volatility: VolatilityParams = Field(default_factory=VolatilityParams)
 
     @model_validator(mode="after")
     def check_whole(self):
@@ -108,8 +135,10 @@ def load_settings(config_dir: Path = CONFIG_DIR) -> Settings:
     def read(name):
         return yaml.safe_load((config_dir / name).read_text())
 
+    params = read("parameters.yaml")
     return Settings(
         contracts=read("contracts.yaml"),
         accounts=read("accounts.yaml")["accounts"],
-        sizing=read("parameters.yaml")["sizing"],
+        sizing=params["sizing"],
+        volatility=params.get("volatility") or {},
     )
