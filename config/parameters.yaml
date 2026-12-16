@@ -1,0 +1,7 @@
+sizing:
+  slippage_ticks: 2        # worst-case slippage added to the stop when checking limits
+  vol_scalars:             # multiplies the risk budget by volatility regime (placeholders until calibrated)
+    low: 1.0
+    normal: 1.0
+    high: 0.5
+    extreme: 0.0           # 0 means no trade

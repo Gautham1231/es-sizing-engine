@@ -1,4 +1,4 @@
-"""
+﻿"""
 Settings: loads and validates config/contracts.yaml, accounts.yaml and parameters.yaml.
 
 Every value is checked when the program starts, so a typo or a missing field fails
@@ -42,7 +42,8 @@ class AccountProfile(BaseModel):
     max_contracts: int = Field(gt=0)                  # counted in minis
     micros_per_mini: int = Field(default=10, gt=0)    # micros count 1/this toward max_contracts
     risk_pct_of_daily_budget: float = Field(gt=0, le=1)
-    lock_floor_at_start: bool = True 
+    lock_floor_at_start: bool = True                  # trailing floor stops rising at starting balance
+    projectx_account_id: Optional[int] = None         # from: python -m src.risk.live_sync --list
 
     @model_validator(mode="after")
     def resolve_budget(self):

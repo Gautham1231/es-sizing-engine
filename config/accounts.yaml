@@ -1,18 +1,21 @@
+# Values follow Topstep's published rules as found on 2026-12-04.
+# Check every number against your own account on TopstepX.
+# If an account has no Daily Loss Limit, delete that line and add:  daily_risk_budget: <your own daily cap>
 accounts:
-  - name: Example_50K
+  - name: Combine_50K_Trailing
     starting_balance: 50000
-    drawdown_type: trailing      # trailing or static
-    max_daily_loss: 1000
-    max_total_drawdown: 2000
-    max_contracts_nq: 5
-    max_contracts_mnq: 50
-    risk_pct_of_daily_loss: 0.20
+    mll_type: trailing_eod          # trailing_eod or static
+    max_loss_limit: 2000
+    daily_loss_limit: 1000
+    max_contracts: 5                # counted in minis; micros count 1/10 each
+    micros_per_mini: 10
+    risk_pct_of_daily_budget: 0.20
 
-  - name: Example_25K_Static
+  - name: Static_25K
     starting_balance: 25000
-    drawdown_type: static
-    max_daily_loss: 500
-    max_total_drawdown: 1000
-    max_contracts_nq: 2
-    max_contracts_mnq: 20
-    risk_pct_of_daily_loss: 0.20
+    mll_type: static
+    max_loss_limit: 1000
+    daily_loss_limit: 500
+    max_contracts: 2
+    micros_per_mini: 10
+    risk_pct_of_daily_budget: 0.20

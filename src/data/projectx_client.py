@@ -112,3 +112,17 @@ class ProjectXClient:
         )
         time.sleep(BARS_PAUSE_SECONDS)
         return data.get("bars") or []
+
+    def search_accounts(self, only_active: bool = True) -> list[dict]:
+        data = self._post("/api/Account/search", {"onlyActiveAccounts": only_active})
+        return data.get("accounts", [])
+
+    def search_open_positions(self, account_id: int) -> list[dict]:
+        data = self._post("/api/Position/searchOpen", {"accountId": account_id})
+        return data.get("positions", [])
+
+    def search_trades(self, account_id: int, start: datetime, end: datetime | None = None) -> list[dict]:
+        payload = {"accountId": account_id, "startTimestamp": to_api_time(start)}
+        if end is not None:
+            payload["endTimestamp"] = to_api_time(end)
+        return self._post("/api/Trade/search", payload).get("trades", [])

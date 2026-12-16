@@ -15,6 +15,6 @@ live: false
 roll:
   window_days: 21                  # search this many days before expiry for the volume crossover
   confirm_days: 2                  # new contract must lead for this many days in a row
-  latest_days_before_expiry: 3     # cap: roll here if no crossover was found
+  latest_days_before_expiry: 4     # cap: roll here if no crossover was found
   spread_bars: 24                  # hourly bars used to measure the spread at the roll
   tick_size: 0.25
