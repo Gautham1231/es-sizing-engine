@@ -1,4 +1,4 @@
-﻿"""5m setups from sweeps (Phase 4.3) and confluence scoring (Phase 4.4).
+"""5m setups from sweeps (Phase 4.3) and confluence scoring (Phase 4.4).
 
 Flow per sweep: 5m break against the sweep within confirm_bars -> retrace entry
 (FVG edge, else 50% of leg) -> stop beyond sweep wick -> target 2R-4R at opposite
@@ -118,6 +118,9 @@ def _short_setups(d: pd.DataFrame, sweeps: pd.DataFrame, targets: pd.DataFrame,
             if lo[j] <= target:
                 status = "target_first"
                 break
+
+        if status == "no_fill" and c + p.fill_bars >= len(d):
+            status = "pending"          # fill window still open
 
         ob = False
         for k in range(w, max(-1, w - p.ob_lookback - 1), -1):    # last up-close candle
