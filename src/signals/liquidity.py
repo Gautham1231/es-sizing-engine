@@ -13,7 +13,7 @@ import pandas as pd
 
 ET = ZoneInfo("America/New_York")
 SESSION_OPEN_MIN = 18 * 60
-SESSIONS = {"asia": (time(20, 0), time(0, 0)), "london": (time(2, 0), time(5, 0))}
+SESSIONS = {"asia": (time(19, 0), time(0, 0)), "london": (time(2, 0), time(5, 0))}
 LEVEL_COLS = ["name", "side", "price", "active_from", "expires", "trading_day"]
 SWEEP_COLS = ["level_name", "side", "level", "trading_day", "wick_time", "sweep_time",
               "extreme", "direction"]
