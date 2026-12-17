@@ -54,10 +54,10 @@ def test_short_setup_entry_stop_target_fill():
 def test_confluence_score_and_threshold():
     s = only(build_setups(scenario(), {}, P), "short")
     assert (s.fvg, s.ob, s.vol_surge, s.session_pts, s.bias_pts) == (True, True, True, 1.0, 0.0)
-    assert s.score == 4 and s.take and s.confluence_scale == pytest.approx(4 / 7)
+    assert s.score == 4 and s["take"] and s.confluence_scale == pytest.approx(4 / 7)
     strict = SignalParams(swing_n={"5m": 1}, min_score=4.5)
     s2 = only(build_setups(scenario(), {}, strict), "short")
-    assert not s2.take and s2.confluence_scale == 0
+    assert not s2["take"] and s2.confluence_scale == 0
 
 
 def test_target_capped_at_4r():
